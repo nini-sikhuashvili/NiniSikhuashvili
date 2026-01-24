@@ -26,11 +26,9 @@ public class AlertTests extends BaseTest {
 
         String resultText = alertsPage
                 .openPage()
-                .clickAlertWithTextboxTab()
-                .clickPromptAlertButton()
-                .enterTextInAlert(myName)
-                .acceptAlert()
-                .getResultText();
+                .clickPromptButton()
+                .handlePromptAlert(myName)
+                .getPromptResult();
 
         Assert.assertTrue(resultText.contains(myName),
                 "Expected '" + myName + "' in result but got: " + resultText);

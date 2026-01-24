@@ -2,7 +2,6 @@ package pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.Alert;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -15,14 +14,11 @@ public class AlertsPage {
     private WebDriver driver;
     private WebDriverWait wait;
 
-    @FindBy(linkText = "Alert with Textbox")
-    private WebElement alertWithTextboxTab;
+    @FindBy(id = "promtButton")
+    private WebElement promptButton;
 
-    @FindBy(css = "button.btn-info[onclick='alertbox()']")
-    private WebElement promptAlertButton;
-
-    @FindBy(id = "demo")
-    private WebElement resultText;
+    @FindBy(id = "promptResult")
+    private WebElement promptResult;
 
     public AlertsPage(WebDriver driver, WebDriverWait wait) {
         this.driver = driver;
@@ -32,37 +28,26 @@ public class AlertsPage {
 
     @Step("Open alerts page")
     public AlertsPage openPage() {
-        driver.get("https://demo.automationtesting.in/Alerts.html");
+        driver.get("https://demoqa.com/alerts");
         return this;
     }
 
-    @Step("Click on Alert with Textbox tab")
-    public AlertsPage clickAlertWithTextboxTab() {
-        alertWithTextboxTab.click();
+    @Step("Click prompt button")
+    public AlertsPage clickPromptButton() {
+        wait.until(ExpectedConditions.elementToBeClickable(promptButton)).click();
         return this;
     }
 
-    @Step("Click prompt alert button")
-    public AlertsPage clickPromptAlertButton() {
-        wait.until(ExpectedConditions.visibilityOf(promptAlertButton)).click();
-        return this;
-    }
-
-    @Step("Enter text in alert: {text}")
-    public AlertsPage enterTextInAlert(String text) {
+    @Step("Handle prompt alert - enter text: {text} and accept")
+    public AlertsPage handlePromptAlert(String text) {
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
         alert.sendKeys(text);
+        alert.accept();
         return this;
     }
 
-    @Step("Accept alert")
-    public AlertsPage acceptAlert() {
-        driver.switchTo().alert().accept();
-        return this;
-    }
-
-    @Step("Get result text")
-    public String getResultText() {
-        return wait.until(ExpectedConditions.visibilityOf(resultText)).getText();
+    @Step("Get prompt result text")
+    public String getPromptResult() {
+        return wait.until(ExpectedConditions.visibilityOf(promptResult)).getText();
     }
 }
