@@ -1,34 +1,38 @@
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.Alert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.AlertsPage;
 
+@Epic("Alert Automation")
+@Feature("JavaScript Alerts")
 public class AlertTests extends BaseTest {
 
     @Test
+    @Story("Handle prompt alert with text input")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Test handles JavaScript prompt alert by entering text and verifying result")
     public void testAlertWithTextbox() {
-        driver.get("https://demo.automationtesting.in/Alerts.html");
-
         String myName = "Nini Sikhuashvili";
 
-        driver.findElement(By.linkText("Alert with Textbox")).click();
+        AlertsPage alertsPage = new AlertsPage(driver, wait);
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector("button.btn-info[onclick='alertbox()']"))).click();
-
-        Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-
-        alert.sendKeys(myName);
-        alert.accept();
-
-        String resultText = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.id("demo"))).getText();
+        String resultText = alertsPage
+                .openPage()
+                .clickAlertWithTextboxTab()
+                .clickPromptAlertButton()
+                .enterTextInAlert(myName)
+                .acceptAlert()
+                .getResultText();
 
         Assert.assertTrue(resultText.contains(myName),
-                "Expected name '" + myName + "' not found in result: " + resultText);
+                "Expected '" + myName + "' in result but got: " + resultText);
     }
 }
